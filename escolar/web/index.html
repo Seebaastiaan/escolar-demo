@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horizonte · Control escolar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8963e'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Entrada -->
+  <section id="entrada" class="entrada" hidden>
+    <div class="entrada-arte" aria-hidden="true">
+      <div class="marca grande"><span class="sello">H</span> Horizonte</div>
+      <p class="lema">Control escolar para alumnos, docentes y coordinación.</p>
+      <div class="orbitas"><i></i><i></i><i></i></div>
+    </div>
+    <div class="entrada-panel">
+      <h1>Bienvenido</h1>
+      <p class="tenue">Elige con quién quieres entrar o pega tu token de acceso.</p>
+      <div id="cuentas-demo" class="cuentas"></div>
+      <form id="form-token" class="form-token">
+        <label for="token">Token de acceso</label>
+        <div class="fila">
+          <input id="token" name="token" placeholder="Bearer …" autocomplete="off" required>
+          <button class="btn primario" type="submit">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <div id="app" class="app" hidden>
+    <aside class="lateral">
+      <div class="marca"><span class="sello">H</span> Horizonte</div>
+      <nav id="menu" class="menu"></nav>
+      <div class="perfil">
+        <div class="avatar" id="avatar"></div>
+        <div>
+          <strong id="perfil-nombre"></strong>
+          <span id="perfil-rol" class="tenue"></span>
+        </div>
+        <button class="btn chico" id="salir">Salir</button>
+      </div>
+    </aside>
+    <main class="contenido">
+      <header class="barra">
+        <button class="icono menu-movil" id="abrir-menu" aria-label="Menú">☰</button>
+        <div>
+          <p class="miga" id="miga"></p>
+          <h1 id="titulo"></h1>
+        </div>
+        <div class="acciones" id="acciones"></div>
+        <button class="icono" id="tema" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+      </header>
+      <div id="vista" class="vista"></div>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal">
+    <form method="dialog" id="modal-form">
+      <header><h2 id="modal-titulo"></h2><button class="icono" value="cancelar" aria-label="Cerrar">✕</button></header>
+      <div id="modal-cuerpo" class="modal-cuerpo"></div>
+      <footer>
+        <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="btn primario" value="aceptar" id="modal-aceptar">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
